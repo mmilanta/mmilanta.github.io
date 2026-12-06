@@ -23,7 +23,7 @@ ROUTES = {
     "/probable-spork-web/dist/probability-calculator/": "/probability-calculator/",
     "/probable-spork-web/optimal-tennis-match/": "/optimal-tennis-match/",
     "/probable-spork-web/probability-calculator/": "/probability-calculator/",
-    "/push-osc/": "/",
+    "/push-osc/": "/push-osc/",
     "/stargaze-benchmark/": "/",
     "/starhopper/": "/starhopper/",
     "/vl-predictor/": "/vl-predictor/",

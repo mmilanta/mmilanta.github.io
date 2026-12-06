@@ -24,6 +24,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check out Push OSC
+        uses: actions/checkout@v7
+        with:
+          repository: mmilanta/push-osc
+          ref: 884f1f1a3c2a5847c98ce0a393c23fc425d56fe6
+          path: push-osc-source
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -31,6 +38,10 @@ jobs:
           cache-dependency-path: personal-website/package-lock.json
       - run: npm ci && npm run build
         working-directory: personal-website
+      - name: Bundle Push OSC
+        run: |
+          mkdir -p personal-website/dist/push-osc
+          cp -R push-osc-source/{index.html,styles.css,fonts,js} personal-website/dist/push-osc/
       - uses: actions/upload-artifact@v7
         with:
           name: vps-site
