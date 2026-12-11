@@ -353,8 +353,22 @@
           <h3 id="explore" class="font-serif text-xl scroll-mt-10">Explore the disagreements</h3>
           <p>
             Every boulder in the fitted dataset receives an inferred difficulty, a credible interval, and a residual
-            from the median boulder at its grade. I built a table where you can search by name or area, filter by grade
+            against its community V-grade. I built a table where you can search by name or area, filter by grade
             and ascent count, and sort by the size or statistical significance of the disagreement.
+          </p>
+          <p>
+            Those credible intervals measure estimation uncertainty in a boulder&rsquo;s latent behavioral difficulty $d_j$&mdash;they
+            shrink like $1/\sqrt{n}$ with more ascents, down to roughly $\pm 0.25$ V-grades on heavily climbed classics.
+            Because they do not include the systematic gap between behavioral difficulty and human consensus grading
+            (sandbags, soft touches, regional grading styles, and ADVI&rsquo;s approximate variance), the community median grade
+            falls outside the raw 95% interval for 26.5% of boulders unweighted and 55.3% weighted by ascents&mdash;rising
+            to 76% on boulders with at least 200 ascents, where the model is most confident that the ascent data disagree
+            with the published label. Modeling that irreducible human-versus-behavior discrepancy as an additive variance
+            component $\sigma_{\text{sys}} \approx 1.09$ V-grades and forming prediction intervals with
+            $\sqrt{\sigma_{\text{post},j}^2 + \sigma_{\text{sys}}^2}$ restores nominal calibration across every ascent
+            tier (6.6% unweighted and 6.2% ascent-weighted outside the 95% interval). In practice, the raw interval
+            $\sigma_{\text{post},j}$ is the right yardstick for flagging disagreements, while the calibrated interval
+            answers what range of human grades is plausible for a boulder.
           </p>
           <p><a class="underline hover:no-underline" href="../vl-predictor/">Browse all inferred grades &rarr;</a></p>
           </section>
