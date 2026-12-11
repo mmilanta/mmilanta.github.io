@@ -116,7 +116,7 @@
       <a href="../boulder-grades/">Blog post</a>
     </nav>
   </div>
-  <p class="subtitle">Boulder grades inferred from 1M+ ascent logs — residuals vs grade median</p>
+  <p class="subtitle">Boulder grades inferred from 1.6M+ ascent logs — residuals vs grade median</p>
 
   <div class="controls">
     <input type="text" id="search" placeholder="Search by name or area…" autofocus>
@@ -481,7 +481,15 @@ searchEl.addEventListener('input', () => {
 fetch('boulders.json')
   .then(r => r.json())
   .then(data => {
-    boulders = data.map(b => ({ ...b, v: (b.e + 3) / 0.42, vlo: (b.lo + 3) / 0.42, vhi: (b.hi + 3) / 0.42, vr: b.r / 0.42 }));
+    const V_OFFSET = 5.2404;
+    const V_SLOPE = 0.6028;
+    boulders = data.map(b => ({
+      ...b,
+      v: (b.e + V_OFFSET) / V_SLOPE,
+      vlo: (b.lo + V_OFFSET) / V_SLOPE,
+      vhi: (b.hi + V_OFFSET) / V_SLOPE,
+      vr: b.r / V_SLOPE,
+    }));
     const seen = new Set();
     sortedGrades = [];
     boulders.slice().sort((a, b) => a.gn - b.gn).forEach(b => {
